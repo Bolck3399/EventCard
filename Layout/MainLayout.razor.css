@@ -1,0 +1,139 @@
+/* General layout improvements */
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+main {
+    flex: 1;
+    padding-bottom: 2rem;
+}
+
+/* Header styles */
+.main-header {
+    background: linear-gradient(90deg, #512bd4 0%, #0d6efd 100%);
+    color: #fff;
+    padding: 1.5rem 2.5rem 1.2rem 2.5rem;
+    border-bottom: 4px solid #0d6efd;
+    box-shadow: 0 4px 16px rgba(81,43,212,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.main-header h2 {
+    margin-bottom: 0;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    font-size: 2.2rem;
+    text-shadow: 0 2px 8px #0d6efd33, 0 1px 0 #fff2;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.main-header h2::before {
+    content: "";
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    background: url('https://blazor.net/images/blazor-logo.png') no-repeat center/contain;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    box-shadow: 0 2px 8px #0d6efd33;
+}
+
+.user-info {
+    background: rgba(255,255,255,0.13);
+    border-radius: 2rem;
+    padding: 0.5rem 1.5rem 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 8px #512bd41a;
+    font-size: 1.08rem;
+}
+
+.user-info .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 0.8rem;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px #0d6efd22;
+    background: #fff;
+}
+
+.user-info .fw-bold {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-right: 1.2rem;
+    text-shadow: 0 1px 2px #0002;
+    font-weight: 600;
+}
+
+.user-info .btn-danger {
+    font-size: 0.98rem;
+    padding: 0.35rem 1.1rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 1px 4px #0d6efd22;
+    margin-left: 0.5rem;
+    transition: background 0.2s, box-shadow 0.2s;
+    border: none;
+}
+
+.user-info .btn-danger:hover {
+    background-color: #bb2d3b !important;
+    box-shadow: 0 2px 8px #0d6efd33;
+}
+
+@media (max-width: 640.98px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        padding: 1rem;
+    }
+    .user-info {
+        margin-top: 0.7rem;
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .main-header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Card and button improvements */
+button.btn-danger.btn-sm {
+    background-color: #dc3545 !important;
+    color: #fff !important;
+    transition: background 0.2s, border-color 0.2s;
+}
+button.btn-danger.btn-sm:hover {
+    background-color: #bb2d3b !important;
+}
+button.btn-sm {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* Card appearance */
+.card {
+    border-radius: 1rem;
+    box-shadow: 0 2px 12px rgba(81,43,212,0.09);
+    border: none;
+    background: #fff;
+}
+.card .card-title {
+    font-weight: 600;
+    color: #512bd4;
+}
+.card .card-subtitle {
+    color: #0d6efd;
+}

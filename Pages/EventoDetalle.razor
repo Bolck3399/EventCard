@@ -1,0 +1,120 @@
+@page "/evento/{Id:int}"
+
+@using EventEase.Services
+@using EventEase.Models
+
+@inject UserState UserState
+@inject AttendanceService AttendanceService
+@inject NavigationManager Nav
+
+<h3>Event Details</h3>
+@if (!registroExitoso)
+{
+    @if (evento != null)
+    {
+        <p><strong>Name:</strong> @evento.Nombre</p>
+        <p><strong>Date:</strong> @evento.Fecha.ToString("D")</p>
+        <p><strong>Address:</strong> @evento.Localizacion</p>
+        @if (!mostrarFormulario)
+        {
+            <button class="btn btn-success" @onclick="MostrarFormularioRegistro">Register</button>
+        }
+        else
+        {
+            <EditForm Model="formModel" OnValidSubmit="ProcesarRegistro">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <div class="mb-2">
+                    <label>Name:</label>
+                    <InputText class="form-control" @bind-Value="formModel.Nombre" />
+                        <ValidationMessage For="@(() => formModel.Nombre)" />
+                </div>
+                <div class="mb-2">
+                    <label>Last Name:</label>
+                    <InputText class="form-control" @bind-Value="formModel.Apellido" />
+                        <ValidationMessage For="@(() => formModel.Apellido)" />
+                </div>
+                <button type="submit" class="btn btn-primary">Accept Registration</button>
+            </EditForm>
+        }
+    }
+    else
+    {
+        <p>Loading...</p>
+    }
+}
+else
+{
+    <div class="card p-4 mb-4" style="max-width:400px;">
+        <h3 class="text-success">Succesful Registration</h3>
+        <hr />
+        <p><strong>Event:</strong> @evento?.Nombre</p>
+        <p><strong>Date:</strong> @evento?.Fecha.ToString("D")</p>
+        <p><strong>Address:</strong> @evento?.Localizacion</p>
+        <hr />
+        <p><strong>Attendees:</strong> @AttendanceService.GetTotalAttendees(Id)</p>
+        @if (UserState.IsLoggedIn)
+        {
+            <p><strong>User:</strong> @UserState.Nombre @UserState.Apellido</p>
+            <button class="btn btn-secondary" @onclick="CerrarSesion">Agree</button>
+        }
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    public EventoApp? evento;
+    private bool registroExitoso = false;
+    private bool mostrarFormulario = false;
+
+    private RegistroFormModel formModel = new();
+
+    protected override void OnInitialized()
+    {
+        // Obtener el evento desde el servicio compartido
+        evento = AttendanceService.GetEventoById(Id);
+        // Verificar si el usuario ya está registrado en este evento
+        registroExitoso = AttendanceService.IsUserRegistered(Id, UserState.UserId ?? string.Empty);
+    }
+
+    private void MostrarFormularioRegistro()
+    {
+        mostrarFormulario = true;
+    }
+
+    private void ProcesarRegistro()
+    {
+        if (evento != null && !string.IsNullOrWhiteSpace(formModel.Nombre) && !string.IsNullOrWhiteSpace(formModel.Apellido))
+        {
+            // Guardar datos en UserState
+            UserState.LogIn(Guid.NewGuid().ToString(), formModel.Nombre, formModel.Apellido);
+            AttendanceService.RegisterUser(Id, UserState.UserId ?? string.Empty);
+            registroExitoso = true;
+            mostrarFormulario = false;
+        }
+    }
+
+    // ...existing code...
+
+    private void CerrarSesion()
+    {
+        UserState.LogOut();
+        registroExitoso = false;
+        mostrarFormulario = false;
+        formModel = new RegistroFormModel();
+    }
+
+    public class RegistroFormModel
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Name is required.")]
+        public string Nombre { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Last name is required.")]
+        public string Apellido { get; set; } = string.Empty;
+    }
+
+
+
+}

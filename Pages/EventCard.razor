@@ -1,0 +1,21 @@
+@using EventEase.Models
+@using EventEase.Services
+@inject AttendanceService AttendanceService
+@inject UserState UserState
+@inject NavigationManager Nav
+
+<div class="card shadow-sm mb-3 h-100">
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title">@EventoApp.Nombre</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@EventoApp.Fecha.ToString("D")</h6>
+        <p class="card-text flex-grow-1">@EventoApp.Descripcion</p>
+        <p class="text-muted"><i class="bi bi-geo-alt-fill"></i> @EventoApp.Localizacion</p>
+        <a class="btn btn-outline-primary mt-auto" href="/evento/@EventoApp.Id">Ver Detalle</a>
+        <p class="mt-2">Attendees: @AttendanceService.GetTotalAttendees(EventoApp.Id)</p>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public required EventoApp EventoApp { get; set; } 
+}

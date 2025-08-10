@@ -1,0 +1,43 @@
+Generative AI tools like Microsoft Copilot can streamline your workflow, especially when building the foundational components of a project. In this activity, you’ll use Copilot to create essential elements for the EventEase app, an event management application you’ll develop over a series of activities.
+
+This is the first of three activities for building the EventEase app. The work you complete here will form the foundation for debugging and optimization tasks in Activity 2 and expansion in Activity 3.
+
+To begin, review the following scenario to understand the intent of this project. 
+
+EventEase is a fictional company specializing in corporate and social event management. They’ve tasked you with creating a web application to allow users to:
+
+Browse events with details such as event name, date, and location.
+
+Navigate seamlessly between pages like event details and registration.
+
+As part of this development team, your responsibility is to build and refine the front-end using Blazor while leveraging Microsoft Copilot to accelerate the coding process.
+
+Your first task is to create the Event Card component and set up basic routing for the EventEase app. These features will act as the foundation for the application and allow future debugging and expansion.
+
+Open your Visual Studio sandbox environment and ensure Copilot is enabled. Then, create a new Event Card component.
+
+Use Copilot’s suggestions to define the structure of the component.
+
+Include fields for event name, date, and location.
+
+Add data binding to dynamically display event details.
+
+Use mock data or a simple data model.
+
+Use Copilot to suggest and refine binding syntax.
+
+Finally, you’ll work on the routing between pages. 
+
+Create navigation links between the event list, details, and registration pages. 
+
+Use Copilot to generate and verify routing paths, ensuring best practices.
+
+By the end of this activity, you will have:
+
+A working Event Card component with fields and two-way data binding.
+
+Routing functionality between pages of the EventEase app.
+
+A foundational codebase, ready for debugging in the next activity.
+
+Ensure your code is saved in your sandbox environment. The components and functionality you’ve built here will be used in Activity 2 for debugging and optimization.

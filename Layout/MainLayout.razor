@@ -1,0 +1,41 @@
+﻿@inherits LayoutComponentBase
+@using EventEase.Services
+@inject UserState UserState
+@inject NavigationManager Nav
+
+<div class="d-flex justify-content-between align-items-center main-header">
+    <h2>EventEase</h2>
+    @if (UserState.IsLoggedIn)
+    {
+        <div class="user-info">
+            <img class="avatar" src="https://ui-avatars.com/api/?name=@UserState.Nombre+@UserState.Apellido&background=512bd4&color=fff" alt="avatar" />
+            <span class="fw-bold">@UserState.Nombre @UserState.Apellido</span>
+            <button class="btn btn-danger btn-sm ms-2" @onclick="CerrarSesion" title="Cerrar Sesión">
+                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+            </button>
+        </div>
+    }
+</div>
+<main class="container mt-4">
+    @Body
+</main>
+
+@implements IDisposable
+
+@code {
+    protected override void OnInitialized()
+    {
+        UserState.OnStateChange += StateHasChanged;
+    }
+
+    private void CerrarSesion()
+    {
+        UserState.LogOut();
+        Nav.NavigateTo("/", forceLoad: true); // Forzar recarga para limpiar todo el estado visual
+    }
+
+    public void Dispose()
+    {
+        UserState.OnStateChange -= StateHasChanged;
+    }
+}

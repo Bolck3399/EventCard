@@ -1,0 +1,44 @@
+@page "/"
+@using EventEase.Models
+@using EventEase.Services
+@inject UserState UserState
+@inject NavigationManager Nav
+
+<h3 class="mb-4">Events</h3>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var ev in eventos)
+    {
+        <div class="col">
+            <EventCard EventoApp="ev" />
+        </div>
+    }
+</div>
+
+@code {
+    
+    private List<EventoApp> eventos = new()
+    {
+        new EventoApp {
+            Id = 1,
+            Nombre = "Tech Conference 2025",
+            Fecha = new DateTime(2025, 10, 5),
+            Localizacion = "Toronto, ON",
+            Descripcion = "Anual conference focusing on the latest in technology and innovation."
+        },
+        new EventoApp {
+            Id = 2,
+            Nombre = "Business Awards Gala",
+            Fecha = new DateTime(2025, 11, 12),
+            Localizacion = "Montreal, QC",
+            Descripcion = "Celebrating excellence in business and entrepreneurship."
+        },
+        new EventoApp {
+            Id = 3,
+            Nombre = "New Year's Eve Party",
+            Fecha = new DateTime(2025, 12, 20),
+            Localizacion = "Vancouver, BC",
+            Descripcion = "Social event to ring in the new year with style and networking."
+        }
+    };
+}
